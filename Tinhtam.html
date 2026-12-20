@@ -67,6 +67,27 @@ let [title,desc]=outcomes[bits[0]+bits[1]];res.innerHTML='<strong>'+title+'</str
 const modal=$('dialog');function show(title,html){$('#content').innerHTML='<h2>'+title+'</h2>'+html;modal.showModal()}
 $('.close').onclick=()=>modal.close();
 $('#guide').onclick=()=>show('Cách xem đài','<p>Mặt hai chữ Bình An (平安) là âm, tức mặt sấp. Mặt bốn chữ Khai Nguyên Thông Bảo (開元通寶) là dương, tức mặt ngửa. Hai đồng xu được gieo độc lập, mỗi mặt có xác suất như nhau.</p>'+outcomes.map(([t,d])=>'<p><b>'+t+'</b> · '+d+'</p>').join('')+'<small>Đây là một cách diễn giải dân gian. Quy ước có thể khác nhau tùy nơi.</small>');
-$('#pray').onclick=()=>{show('Văn khấn xin đài','<small>Bài tham khảo tự soạn</small><article>Con xin kính lễ chư vị thần linh và gia tiên nội ngoại.<p>Hôm nay, con thành tâm kính khấn, xin được tỏ bày điều còn băn khoăn.</p><i style="color:#8e472c">(Tĩnh tâm và nói thầm điều muốn hỏi.)</i><p>Con xin phép gieo hai đồng xu để xin đài âm dương. Nguyện cho con giữ lòng ngay thẳng, đủ sáng suốt để suy xét và hành xử phải đạo.</p>Con xin thành tâm kính lễ.</article><button class="cta">Trở về gieo xu</button>');$('dialog .cta').onclick=()=>modal.close()};
+$ ('#pray' ) . onclick = () => {
+  show (
+    'Văn khấn xin đài',
+    '<small>Bài tham khảo tự soạn</small>' +
+    '<article>' +
+      '<p>Con lạy chín phương Trời, mười phương Chư Phật.</p>' +
+      '<p>Con lạy Đức Vua Cha Ngọc Hoàng Thượng Đế, Đức Vua Cha Bát Hải Động Đình.</p>' +
+      '<p>Con lạy Tam Tòa Thánh Mẫu: Mẫu Đệ Nhất Thiên Tiên, Mẫu Đệ Nhị Thượng Ngàn, Mẫu Đệ Tam Thoải Phủ.</p>' +
+      '<p>Con lạy Tam phủ Công đồng, Tứ phủ vạn linh, Ngũ Vị Tôn Ông, Hội Đồng Quan Lớn.</p>' +
+      '<p>Con lạy Hội đồng Chúa Bà, Tứ phủ Chầu Bà, Tứ phủ Quan Hoàng, Tứ phủ Thánh Cô, Tứ phủ Thánh Cậu.</p>' +
+      '<p>Con lạy Năm Dinh Quan Lớn, Mười Dinh Các Quan, Quan Thanh Long, Quan Bạch Xà.</p>' +
+      '<p>Con lạy Quan thần linh bản xứ, Bà Chúa đất, Thần Tài, Thổ Địa, Táo Quân Vua Bếp, ông bà tiền chủ hậu chủ.</p>' +
+      '<p>Con lạy gia tiên tiền tổ nội ngoại nhiều đời đôi bên dòng họ (họ cha), dòng họ (họ mẹ).</p>' +
+      '<p>Hôm nay, con thành tâm kính khấn, xin được tỏ bày điều còn băn khoăn.</p>' +
+      '<p><i style="color:#8e472c">(Tĩnh tâm và nói thầm điều muốn hỏi.)</i></p>' +
+      '<p>Con xin phép gieo hai đồng xu để xin đài âm dương. Trần gian chúng con tối như mây, dày như đất; chưa biết đường mà lội, chưa biết lối mà tu; đầu còn xanh, tuổi còn trẻ; con ăn chưa sạch, con bạch chưa thông, con biết tới đâu thì con kêu cầu tới đó.</p>' +
+      '<p>Con xin thành tâm kính lễ.</p>' +
+    '</article>' +
+    '<button class="cta">Trở về gieo xu</button>'
+  );
+  $ ('dialog .cta' ) . onclick = () => modal . close ();
+};
 $('#offer').onclick=()=>{let lit=!$('#litnote').hidden;show('Dâng nhang',`<svg viewBox="0 0 260 260" width="240" class="${lit?'lit':''}"><defs><linearGradient id="bronze"><stop stop-color="#653717"/><stop offset=".35" stop-color="#e6b765"/><stop offset=".85" stop-color="#875020"/><stop offset="1" stop-color="#492410"/></linearGradient></defs><ellipse cx="130" cy="244" rx="77" ry="7" fill="#42240922"/><g id="sticks">${[-9,0,9].map((a,i)=>'<g transform="rotate('+a+' 130 180)"><path class="smoke" style="animation-delay:-'+i+'s" d="M130 80C111 53 151 48 125 13" stroke="#918776" stroke-width="4" fill="none" filter="blur(2px)"/><path d="M130 80V180" stroke="#944224" stroke-width="3"/><circle class="ember" cx="130" cy="80" r="3" fill="#504433"/></g>').join('')}</g><g fill="url(#bronze)" stroke="#764018" stroke-width="2"><path d="M86 214L76 244H90L105 218M174 214L184 244H170L155 218"/><path d="M75 193Q16 156 52 153L64 161M185 193Q244 156 208 153L196 161" stroke-width="8" fill="none"/><path d="M68 165C29 248 231 248 192 165Z"/><rect x="54" y="159" width="152" height="12" rx="6"/></g><use href="#lotus" x="105" y="173" width="50" height="50" color="#703b17"/></svg><div id="status" aria-live="polite">${lit?'Đã dâng nhang':'Lắng lòng trước khi thắp nhang.'}</div><button class="cta">${lit?'Đọc văn khấn':'Thắp nhang'}</button>`);$('dialog .cta').onclick=()=>{if(lit){modal.close();$('#pray').click();return}lit=true;$('#litnote').hidden=false;$('#offer').classList.add('active');$('section svg').classList.add('lit');$('#status').textContent='Đã dâng nhang';$('dialog .cta').textContent='Đọc văn khấn'}};
 </script></html>
